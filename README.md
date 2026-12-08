@@ -1,36 +1,54 @@
-## Hi, I'm qlheric 👋
+# Hi, I'm 秦莉杭 (qlheric) 👋
 
-中文 LLM 场景的 AI Agent 应用开发者。
+**AI Agent Harness & EvalOps 研发工程师 · FDE 解决方案架构师 · Java 21/25 + Python 3.12 双栈（5 年全职研发）**
 
-### 🏢 正在做：班底（Bandi）
+> 把大模型的非确定性，收敛成**可观测、可回放、可核验**的确定性工程系统。  
+> **先让系统能自证，再谈自动化 —— 没红过的绿，都是假绿。**
 
-**给老板的 AI 员工经营系统** —— 老板在飞书里说人话派活，AI 员工干活有证据，危险动作先问人，代码上线过八步门禁；**崩了能续、重复不会扣两次钱**。
+[![Interactive Showcase](https://img.shields.io/badge/Live%20Showcase-qlheric.github.io-0891b2?style=for-the-badge&logo=githubpages&logoColor=white)](https://qlheric.github.io)
+[![Automated Tests](https://img.shields.io/badge/Automated%20Tests-6%2C100%2B%20Green-10b981?style=for-the-badge)]()
+[![License: MIT](https://img.shields.io/badge/Open%20Source-MIT-4f46e5?style=for-the-badge)]()
+[![Email](https://img.shields.io/badge/Email-qinlihang%40163.com-1e293b?style=for-the-badge&logo=maildotru&logoColor=white)](mailto:qinlihang@163.com)
 
-- **执行内核**（私有，`bandi-core`）：`dispatch` ⇄ `run` 翻译层 + 治理（总开关/墙钟/死人开关）+ 八步交付门禁 + 飞书触达，V2 **400 测试** / 控制面 **182 测试**
-- **双机验证**：在一台干净备用机上离线装配，两级验收 **4/4 + 5/5**，一个事件 **0.10s** 跑完
-- **飞书触达已真机打通**：长连接收消息 / 发卡片 / 审批按钮回传（含"返回 None 按钮会一直转圈"这类真坑，已写进测试）
-- **对外契约提案**：[agent-run-semantics-contract](https://github.com/qlheric/agent-run-semantics-contract) —— Agent Run 语义（状态机 / 幂等 / 整数 micro-USD 预算 / 审计哈希链 / `outcome_unknown`），**欢迎技术回应**：[Issue #1](https://github.com/qlheric/agent-run-semantics-contract/issues/1)
+---
 
-> 一句心法：**先让系统能自证，再谈自动化**。没红过的绿，都是假绿。
+### 📊 核心开源与可复现证据总览（Clone 即跑 · CI 全绿）
 
-### 🧰 核心项目
+| 开源仓库 | 解决的核心工程难题 | 实测硬指标 / 实验发现 | 自动化验证与复现 |
+| :--- | :--- | :--- | :--- |
+| **[dsh-cvm](https://github.com/qlheric/dsh-cvm)** | 强模型长程 Coding 广度打转、改完未验宣称完成 | 20 次/组 A/B 削打转 **−48%**（跨文件 **−51% / sd −70%**），真实加权成本仅 **+2.2%**；用 `cacheReadRatio` 证伪破 KV Cache 并标定最优窗口 `T=5` | 零 Key 离线回放 `node eval/replay-demo.mjs` + GitHub CI |
+| **[zh-agent-bench](https://github.com/qlheric/zh-agent-bench)** | 公开基准缺中文精确办公计算、无答案诚实拒答与有状态写沙箱 | 550 题三场景（纯 Python 3.12 零依赖）；Judge 双标一致 **88.9%（κ=0.801）**、MAE 0.019；三模型横评抓出 B 场景拒答 **3 倍差距**（两款国产模型不可回答均 **0/30**） | **931/931** pytest（6.12s）+ SHA-256 防篡改清单 |
+| **[dsh-eight-step-gate](https://github.com/qlheric/dsh-eight-step-gate)** | AI 代码自查 64.5% 盲区、假测试断言、静默跳过当通过 | 6 道零依赖只读确定性门链（RC/EC/DP/AT/OR/SG）；四档退出码 `ERROR(4)>RED(2)>MANUAL(3)>GREEN(0)`；`realpath+SHA-256` 封堵自豁免绕过 | **249 测全绿** + 8/8 规则自检 + 7 门阴性 `exit 2` |
+| **[dsh-code-atlas](https://github.com/qlheric/dsh-code-atlas)** | Coding Agent 进陌生大仓盲翻读爆上下文窗口 | tree-sitter WASM 零原生编译，每文件一行 `F/R/A/S` 符号地图；隔离点目录与符号链接从 9.46s 压至 **0.82s（252 文件 / 2,723 符号）** | **20/20** 单测 + 解析异常正则降级兜底 |
+| **[agent-run-semantics-contract](https://github.com/qlheric/agent-run-semantics-contract)** | Agent 外部写操作失联后盲目重试导致重复副作用与双扣费 | 公开跨语言契约提案 **v0.5.0**：9 态状态机 + 黑名单禁边 `outcome_unknown→running` + 整数 `micro-USD` 账本 + RFC 8785 JCS 审计哈希链 | Java 21 / Python 3.12 **35/35 逐字节对拍** + 14/14 合法/非法 |
+| **[zhclean](https://github.com/qlheric/zhclean)** | 企业 RAG 入库前中文业务表格脏数据污染检索 | 人名/地址/电话/公司/金额/日期/身份证/邮箱 8 类字段规范化与去重；0.95/0.1 双档置信度**“宁可漏改，绝不改坏”** | `dry-run` 清洗报告 + Checksum 校验回滚 |
 
-- **[zh-agent-bench](https://github.com/qlheric/zh-agent-bench)** — 中文 agent 工具调用基准：A 办公数据 / B 知识检索 / C 多工具编排，一套客观判分口径，clone 即跑。deepseek 与 gpt-6-astra 在 A/C 打平、**B 差 3 倍**（20% vs 60.83%）——考的是「肯不肯说『库里没有这条』」。判分器做过双标校准（κ=0.801）与偏置检测，三档封存防污染。
-- **[zhclean](https://github.com/qlheric/zhclean)** — 中文脏数据净化器：人名/地址/电话/公司名/金额/日期/身份证/邮箱八类字段，一键规范化 + 去重 + 清洗报告。**宁可漏改，绝不改坏**——每类规则带校验闸门（身份证按 GB 11643 重算校验码才敢修），benchmark 真实数与失败案例全部公开。
-- **[惜字如金 (xizi-rujin)](https://github.com/qlheric/xizi-rujin)** — 「拦截假绿」老审计 skill。AI 说「测试全过了」？先回答三问：**红过吗 / 错的抓得住吗 / 挂的那些呢**。没红过的绿，都是假绿。
+> 👉 **推荐 60 秒速览**：打开在线交互战报站 **[qlheric.github.io](https://qlheric.github.io)** 查看完整 A/B 实验图表、三模型统一评测榜单与架构全景。
 
-### 🔌 DSH 生态
+---
 
-- **[dsh-cvm](https://github.com/qlheric/dsh-cvm)** — 防打转 / 防假完成 / 防超支的认知监督插件。
-- **[dsh-toolbox](https://github.com/qlheric/dsh-toolbox)** — 十个零依赖确定性工具。
-- **[dsh-code-atlas](https://github.com/qlheric/dsh-code-atlas)** — 代码图谱索引。
+### 🧩 三大工程主线
 
-### 📊 信条
+1. **Coding Agent 全生命周期治理（`dsh-code-atlas` → `dsh-cvm` → `dsh-eight-step-gate`）**  
+   不改宿主内核，沿 DeepSeek Harness 官方插件接缝落地「**读得准 → 跑得稳 → 交得过**」三段式闭环：先建符号地图省上下文，运行期检测侧与唯一行动侧解耦防打转/防假完成，交付期 6 道只读门禁卡死硬编码密钥、SQL 拼接与假断言。
+2. **EvalOps 评测体系与数据治理（`zh-agent-bench` + `zhclean`）**  
+   覆盖办公精确计算（整数分 + `Decimal`）、企业无答案诚实拒答与有状态写沙箱（`must_not_change` 陷阱防误改），配套 Judge 偏置校准（位置 5.0% / 长度 1.7% / 抗空话 100%）与反刷榜门禁；前置中文脏数据清洗守住 RAG 检索入口。
+3. **跨语言执行内核与大型自研系统（`班底 Bandi` · `AI 漫剧平台` · `quant-lens v2.1`）**  
+   - **班底（Bandi）**：Java 21 无 Spring 控制面（76 类）+ Python 3.12 编排层，全量 **582 测全绿**，飞书长连接免公网审批，离线备用机从零装配复验 **4/4 + 5/5**。  
+   - **AI 漫剧自动化生产平台**：Java 25（Spring Boot 4.1）+ Python 3.14（LangGraph 29 Agent），**4,296 测全绿**，138 条机械判据前置拦废片、YuNet/SFace 三层跨镜防换脸与 513 积分/集幂等对账。  
+   - **quant-lens v2.1 & stock-tool**：82 表 PIT `asof(t)` **8/8 能红防泄漏宪法门** + 每日 SHA-256 只读物理快照；千万级行 SQL 治理将涨停池扫描从 **0.53s 压至 0.05s（10×）**。
 
-1. **记录即真相**：没落库 = 没发生。
-2. **没红过的绿，都是假绿**：判据要能变红，才算判据。
-3. **宁可漏改，绝不改坏**：数据与契约都适用。
-4. **协议先于实现**：先冻结契约与转移表，再谈实现互操作。
-5. **人的入口要零安装**：老板不该为了用系统去学命令行。
+---
 
-<sub>Contact: GitHub Issues on any repo · 班底私仓合作可申请访问</sub>
+### ⚙️ 工程信条与技术栈
+
+- **核心技术栈**：`Java 21/25` · `SpringBoot 4 / SpringCloudAlibaba / SpringAI` · `Python 3.12+ / FastAPI / LangGraph / MCP` · `Milvus / PgVector / bge-m3` · `MySQL / ShardingSphere / Redis / RabbitMQ / ES / DuckDB / SQLite WAL` · `Node.js / tree-sitter WASM` · `Docker / Nginx SSE`
+- **四条工程纪律**：
+  1. **记录即真相**：没落库、没进测试日志的声称一律不算发生。
+  2. **能红才算绿**：没有经过阴性对照验证会判红的门禁与测试，都是假绿。
+  3. **假红的代价大于漏报**：每条报错必须读上下文、认好实践，绝不让人去改本来就对的代码。
+  4. **协议先于实现**：先冻结跨语言 Schema 与状态转移黑名单，再谈双端互操作。
+
+---
+
+<sub>📬 开放沟通 **AI Agent / Harness 研发 · FDE / AI 解决方案架构师 · Java+AI 平台后端** 机会（支持全程线上视频面试与现场共享屏幕复现）｜Email: **qinlihang@163.com** ｜ Showcase: **[qlheric.github.io](https://qlheric.github.io)**</sub>
