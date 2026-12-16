@@ -6,6 +6,7 @@
 > **先让系统能自证，再谈自动化 —— 没红过的绿，都是假绿。**
 
 [![Interactive Showcase](https://img.shields.io/badge/Live%20Showcase-qlheric.github.io-0891b2?style=for-the-badge&logo=githubpages&logoColor=white)](https://qlheric.github.io)
+[![3D Frontend Showcase](https://img.shields.io/badge/3D%20Frontend%20Lab-Live%20Demo-ff6b2c?style=for-the-badge&logo=threedotjs&logoColor=white)](https://qlheric.github.io/frontend-showcase/)
 [![Automated Tests](https://img.shields.io/badge/Automated%20Tests-6%2C100%2B%20Green-10b981?style=for-the-badge)]()
 [![License: MIT](https://img.shields.io/badge/Open%20Source-MIT-4f46e5?style=for-the-badge)]()
 [![Email](https://img.shields.io/badge/Email-qinlihang%40163.com-1e293b?style=for-the-badge&logo=maildotru&logoColor=white)](mailto:qinlihang@163.com)
@@ -22,12 +23,13 @@
 | **[dsh-code-atlas](https://github.com/qlheric/dsh-code-atlas)** | Coding Agent 进陌生大仓盲翻读爆上下文窗口 | tree-sitter WASM 零原生编译，每文件一行 `F/R/A/S` 符号地图；隔离点目录与符号链接从 9.46s 压至 **0.82s（252 文件 / 2,723 符号）** | **20/20** 单测 + 解析异常正则降级兜底 |
 | **[agent-run-semantics-contract](https://github.com/qlheric/agent-run-semantics-contract)** | Agent 外部写操作失联后盲目重试导致重复副作用与双扣费 | 公开跨语言契约提案 **v0.5.0**：9 态状态机 + 黑名单禁边 `outcome_unknown→running` + 整数 `micro-USD` 账本 + RFC 8785 JCS 审计哈希链 | Java 21 / Python 3.12 **35/35 逐字节对拍** + 14/14 合法/非法 |
 | **[zhclean](https://github.com/qlheric/zhclean)** | 企业 RAG 入库前中文业务表格脏数据污染检索 | 人名/地址/电话/公司/金额/日期/身份证/邮箱 8 类字段规范化与去重；0.95/0.1 双档置信度**“宁可漏改，绝不改坏”** | `dry-run` 清洗报告 + Checksum 校验回滚 |
+| **[frontend-showcase](https://github.com/qlheric/frontend-showcase)** | AI Agent 与数据平台前端缺真实工程深度、3D 空间交互与无障碍规范 | pnpm Monorepo 三栈合一（**Nuxt 4 SSR AI 工作台 + React 19/TS 7 WebGL 3D 指挥舱 + Vue 3.5 10 万行中后台**）；共享 **294 枚 DTCG 令牌**与 **19 个 Reka UI 组件** | 5 包单测 + **axe 0 违规** + Playwright 桌面/平板/4K E2E 全绿 + [3D 在线展台](https://qlheric.github.io/frontend-showcase/) |
 
-> 👉 **推荐 60 秒速览**：打开在线交互战报站 **[qlheric.github.io](https://qlheric.github.io)** 查看完整 A/B 实验图表、三模型统一评测榜单与架构全景。
+> 👉 **推荐 60 秒速览**：打开在线交互战报站 **[qlheric.github.io](https://qlheric.github.io)** 或 **[3D 多栈前端交互展台](https://qlheric.github.io/frontend-showcase/)**，直接拖拽体验 3D 架构星环、A/B 实验图表与三模型统一评测榜单。
 
 ---
 
-### 🧩 三大工程主线
+### 🧩 四大工程主线
 
 1. **Coding Agent 全生命周期治理（`dsh-code-atlas` → `dsh-cvm` → `dsh-eight-step-gate`）**  
    不改宿主内核，沿 DeepSeek Harness 官方插件接缝落地「**读得准 → 跑得稳 → 交得过**」三段式闭环：先建符号地图省上下文，运行期检测侧与唯一行动侧解耦防打转/防假完成，交付期 6 道只读门禁卡死硬编码密钥、SQL 拼接与假断言。
@@ -37,12 +39,16 @@
    - **班底（Bandi）**：Java 21 无 Spring 控制面（76 类）+ Python 3.12 编排层，全量 **582 测全绿**，飞书长连接免公网审批，离线备用机从零装配复验 **4/4 + 5/5**。  
    - **AI 漫剧自动化生产平台**：Java 25（Spring Boot 4.1）+ Python 3.14（LangGraph 29 Agent），**4,296 测全绿**，138 条机械判据前置拦废片、YuNet/SFace 三层跨镜防换脸与 513 积分/集幂等对账。  
    - **quant-lens v2.1 & stock-tool**：82 表 PIT `asof(t)` **8/8 能红防泄漏宪法门** + 每日 SHA-256 只读物理快照；千万级行 SQL 治理将涨停池扫描从 **0.53s 压至 0.05s（10×）**。
+4. **多栈前端架构与 3D 交互工作台（[`frontend-showcase`](https://github.com/qlheric/frontend-showcase) · [在线 3D 展台](https://qlheric.github.io/frontend-showcase/)）**  
+   - **Forge（Nuxt 4 SSR）**：Three.js 3D 执行星核 + 首屏 3 场景活沙箱 + Nitro BFF 确定性 SSE 流式对话 + DOMPurify/Shiki 双消毒高亮 + `@xyflow/vue` 脉冲工作流画布。  
+   - **Pulse（React 19 + TS 7）**：WebGL 3D 边缘拓扑球体（节点点击联动全局筛选）+ 160 evt/s Web Worker 遥测流 + 时间轴倒带回放 + Container Query 2560×1440 大屏。  
+   - **Ops Console（Vue 3.5）**：TanStack Virtual 10 万行虚拟表格 + JSON Schema 审批表单 + 按钮级 RBAC + ⌘K 命令面板 + 294 枚 DTCG 2025.10 令牌与 19 个 Reka UI 组件（axe 0 违规）。
 
 ---
 
 ### ⚙️ 工程信条与技术栈
 
-- **核心技术栈**：`Java 21/25` · `SpringBoot 4 / SpringCloudAlibaba / SpringAI` · `Python 3.12+ / FastAPI / LangGraph / MCP` · `Milvus / PgVector / bge-m3` · `MySQL / ShardingSphere / Redis / RabbitMQ / ES / DuckDB / SQLite WAL` · `Node.js / tree-sitter WASM` · `Docker / Nginx SSE`
+- **核心技术栈**：`Java 21/25` · `SpringBoot 4 / SpringCloudAlibaba / SpringAI` · `Python 3.12+ / FastAPI / LangGraph / MCP` · `Vue 3.5 / React 19 / Nuxt 4 / TypeScript 7 / Three.js / WebGL / DTCG Tokens / Playwright` · `Milvus / PgVector / bge-m3` · `MySQL / ShardingSphere / Redis / RabbitMQ / ES / DuckDB / SQLite WAL` · `Node.js / tree-sitter WASM` · `Docker / Nginx SSE`
 - **四条工程纪律**：
   1. **记录即真相**：没落库、没进测试日志的声称一律不算发生。
   2. **能红才算绿**：没有经过阴性对照验证会判红的门禁与测试，都是假绿。
