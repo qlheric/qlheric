@@ -1,6 +1,6 @@
 # Hi, I'm 秦莉杭 (qlheric) 👋
 
-**AI Agent Harness & EvalOps 研发工程师 · FDE 解决方案架构师 · Java 21/25 + Python 3.12 双栈（5 年全职研发）**
+**AI Agent Harness & EvalOps 研发工程师 · FDE 解决方案架构师 · Java 21/25 + Python 3.12 双栈**
 
 > 把大模型的非确定性，收敛成**可观测、可回放、可核验**的确定性工程系统。  
 > **先让系统能自证，再谈自动化 —— 没红过的绿，都是假绿。**
