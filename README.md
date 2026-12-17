@@ -119,7 +119,7 @@ flowchart LR
 
 | 🔥 Forge · 3D 管线星核与脉冲工作流 | 🛰️ Pulse · WebGL 3D 实时拓扑指挥舱 | 💎 Ops Console · 100k 虚拟表企服台 |
 | :---: | :---: | :---: |
-| [![Forge 3D Agent Workbench](https://raw.githubusercontent.com/qlheric/frontend-showcase/main/portfolio/assets/agent-landing.png)](https://qlheric.github.io/frontend-showcase/) | [![Pulse 3D WebGL Telemetry](https://raw.githubusercontent.com/qlheric/frontend-showcase/main/portfolio/assets/console-live.png)](https://qlheric.github.io/frontend-showcase/) | [![Ops Console Enterprise Dashboard](https://raw.githubusercontent.com/qlheric/frontend-showcase/main/portfolio/assets/admin-dashboard.png)](https://qlheric.github.io/frontend-showcase/) |
+| [![Forge 3D Agent Workbench](https://qlheric.github.io/frontend-showcase/assets/agent-workflows.png)](https://qlheric.github.io/frontend-showcase/) | [![Pulse 3D WebGL Telemetry](https://qlheric.github.io/frontend-showcase/assets/console-live.png)](https://qlheric.github.io/frontend-showcase/) | [![Ops Console Enterprise Dashboard](https://qlheric.github.io/frontend-showcase/assets/admin-dashboard.png)](https://qlheric.github.io/frontend-showcase/) |
 
 ---
 
